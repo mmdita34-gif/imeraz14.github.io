@@ -1,0 +1,350 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="meta-title">Ime Raz | أزياء عصرية وملابس أطفال</title>
+    <meta id="meta-description" name="description" content="متجر Ime Raz للأزياء العصرية وملابس الأطفال في الجزائر - توصيل سريع لـ 58 ولاية والدفع عند الاستلام.">
+    <meta id="meta-keywords" name="keywords" content="Ime Raz, ملابس أطفال, أزياء نسائية, تسوق الجزائر, الدفع عند الاستلام">
+    <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23f97316'/><text y='.9em' x='50%' text-anchor='middle' font-size='65' fill='white'>🛍️</text></svg>">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- خطوط Google Fonts العربية (محسّنة للسرعة) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- مكتبة الأيقونات Lucide Icons مع تحميل غير حاجب -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['var(--font-body, Tajawal)', 'sans-serif'],
+                        heading: ['var(--font-heading, Cairo)', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: 'var(--color-primary-50, #f4f4f5)',
+                            100: 'var(--color-primary-100, #e4e4e7)',
+                            500: 'var(--color-primary-500, #27272a)',
+                            600: 'var(--color-primary-600, #18181b)',
+                            700: 'var(--color-primary-700, #09090b)',
+                            900: 'var(--color-primary-900, #000000)',
+                        },
+                        accent: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: 'var(--color-accent-500, #f97316)',
+                            600: 'var(--color-accent-600, #ea580c)',
+                            700: '#c2410c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --color-primary-50: #f4f4f5;
+            --color-primary-100: #e4e4e7;
+            --color-primary-500: #27272a;
+            --color-primary-600: #18181b;
+            --color-primary-700: #09090b;
+            --color-primary-900: #000000;
+            --color-accent-500: #f97316;
+            --color-accent-600: #ea580c;
+            --color-price: #f97316;
+            --color-logo: #ffffff;
+            --font-body: 'Tajawal', sans-serif;
+            --font-heading: 'Cairo', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+        }
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: var(--font-heading);
+        }
+
+        .product-price-text { color: var(--color-price) !important; }
+        .store-logo-text { color: var(--color-logo) !important; }
+        .cta-orange {
+            background-color: var(--color-accent-500) !important;
+            color: #ffffff !important;
+        }
+        .cta-orange:hover {
+            background-color: var(--color-accent-600) !important;
+        }
+        .text-accent-highlight { color: var(--color-accent-500) !important; }
+
+        /* شريط التمرير العصري */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #f4f4f5; }
+        ::-webkit-scrollbar-thumb { background: #a1a1aa; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #71717a; }
+
+        /* حركات ظهور ناعمة وخفيفة الأداء */
+        .fade-in {
+            animation: fadeIn 0.28s ease-out forwards;
+        }
+        #page-preloader.loaded {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* حركات ظهور ناعمة */
+        .fade-in {
+            animation: fadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .float-slow {
+            animation: floatSlow 5.5s ease-in-out infinite;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            transition: left 0.65s ease;
+        }
+        .btn-shine:hover::after { left: 150%; }
+
+        .card-hover-glow {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+        }
+        .card-hover-glow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+
+        /* احترام إعدادات تقليل الحركة لدى المستخدم */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .reveal-on-scroll { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 antialiased selection:bg-orange-500/20 selection:text-orange-600">
+
+    <!-- 1. الشريط العلوي (Navbar) -->
+    <header class="sticky top-0 z-40 bg-primary-900 text-white border-b border-zinc-800 shadow-lg transition-all">
+        <!-- شريط إعلاني علوي ديناميكي -->
+        <div id="top-announcement-bar" class="bg-zinc-950 text-zinc-200 border-b border-zinc-800/80 text-xs sm:text-sm py-2 px-4 text-center font-medium">
+            🚚 توصيل سريع لـ 58 ولاية والدفع عند الاستلام | شحن مجاني للطلبات فوق 8000 د.ج
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+                
+                <!-- زر القائمة الجانبية + الشعار -->
+                <div class="flex items-center gap-3">
+                    <button id="open-sidebar-btn" aria-label="فتح القائمة الجانبية" class="p-2.5 rounded-xl bg-zinc-800 hover:bg-orange-500 text-white transition flex items-center gap-2 shadow-sm">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                        <span class="hidden md:inline text-xs font-bold">القائمة</span>
+                    </button>
+
+                    <a href="#" class="flex items-center gap-2.5 group">
+                        <div id="header-logo-box" class="w-10 h-10 rounded-xl cta-orange flex items-center justify-center text-white shadow-md group-hover:scale-105 transition overflow-hidden">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </div>
+                        <span id="store-brand-name" class="store-logo-text font-heading font-extrabold text-xl sm:text-2xl tracking-tight transition-colors" dir="ltr">
+                            Ime Raz
+                        </span>
+                    </a>
+                </div>
+
+                <!-- روابط التنقل -->
+                <nav class="hidden lg:flex items-center gap-7 font-medium text-zinc-300">
+                    <a href="#" class="text-accent-highlight font-bold transition">الرئيسية</a>
+                    <a href="#products-section" class="hover:text-orange-400 transition">المنتجات</a>
+                    <a href="#products-section" onclick="filterByCategory('offers')" class="hover:text-orange-400 transition flex items-center gap-1.5">
+                        <span>العروض</span>
+                        <span class="cta-orange text-[10px] font-extrabold px-2 py-0.5 rounded-full">تخفيض</span>
+                    </a>
+                    <a href="#footer" class="hover:text-orange-400 transition">تواصل معنا</a>
+                    <button onclick="openAdminPortal()" id="nav-admin-btn" class="text-white hover:bg-orange-500 transition flex items-center gap-1.5 text-sm bg-zinc-800 px-4 py-2 rounded-xl font-bold border border-zinc-700">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4 text-orange-400"></i>
+                        <span id="nav-admin-text">دخول الإدارة</span>
+                    </button>
+                </nav>
+
+                <!-- البحث السريع + السلة -->
+                <div class="flex items-center gap-2 sm:gap-3 flex-1 lg:flex-initial justify-end max-w-xs sm:max-w-sm">
+                    <div class="relative w-full hidden sm:block">
+                        <input type="text" id="search-input" placeholder="ابحث عن منتج..." 
+                            class="w-full bg-zinc-800/90 border border-zinc-700 text-white placeholder-zinc-400 focus:border-orange-500 focus:bg-zinc-900 rounded-xl py-2 pr-10 pl-4 text-sm outline-none transition">
+                        <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                    </div>
+
+                    <button id="mobile-search-toggle" aria-label="بحث" class="sm:hidden p-2.5 rounded-xl bg-zinc-800 text-zinc-200 hover:bg-zinc-700 transition">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+
+                    <button id="open-cart-btn" class="relative p-2.5 sm:px-4 sm:py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-700 transition flex items-center gap-2 group">
+                        <i data-lucide="shopping-cart" class="w-5 h-5 text-orange-400 group-hover:scale-110 transition"></i>
+                        <span class="hidden sm:inline font-bold text-sm">السلة</span>
+                        <span id="cart-badge" class="cta-orange absolute -top-1.5 -left-1.5 sm:static text-xs font-extrabold w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center shadow-sm">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="mobile-search-bar" class="hidden sm:hidden pb-3">
+                <div class="relative w-full">
+                    <input type="text" id="mobile-search-input" placeholder="ابحث عن ملابس، حقائب، عروض..." 
+                        class="w-full bg-zinc-800 border border-zinc-700 text-white placeholder-zinc-400 focus:border-orange-500 rounded-xl py-2.5 pr-10 pl-4 text-sm outline-none">
+                    <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- القائمة الجانبية الشاملة (Global Sidebar Drawer) -->
+    <div id="global-sidebar-overlay" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm transition-opacity">
+        <aside class="fixed inset-y-0 right-0 max-w-xs w-full bg-primary-900 text-white shadow-2xl border-l border-zinc-800 flex flex-col justify-between overflow-y-auto fade-in">
+            <div>
+                <div class="p-5 border-b border-zinc-800 flex items-center justify-between bg-zinc-950">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl cta-orange flex items-center justify-center font-bold shadow">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 id="drawer-brand-title" class="font-heading font-extrabold text-base text-white">Ime Raz</h3>
+                            <p class="text-[11px] text-orange-400 font-bold">قائمة المتجر الشاملة</p>
+                        </div>
+                    </div>
+                    <button id="close-sidebar-btn" class="p-2 rounded-xl bg-zinc-800 hover:bg-orange-500 text-zinc-300 hover:text-white transition">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="p-4 space-y-5">
+                    <div class="space-y-1">
+                        <p class="px-3 text-[11px] font-bold text-zinc-400 uppercase tracking-wider mb-2">التنقل السريع</p>
+                        <a href="#" onclick="closeGlobalSidebar()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-zinc-800/80 text-orange-400 font-bold text-sm">
+                            <i data-lucide="home" class="w-4 h-4"></i>
+                            <span>الصفحة الرئيسية</span>
+                        </a>
+                        <a href="#products-section" onclick="filterByCategory('all'); closeGlobalSidebar();" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-zinc-800 text-zinc-200 font-medium text-sm transition">
+                            <i data-lucide="grid" class="w-4 h-4 text-orange-400"></i>
+                            <span>جميع المنتجات</span>
+                        </a>
+                        <a href="#products-section" onclick="filterByCategory('offers'); closeGlobalSidebar();" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-zinc-800 text-zinc-200 font-medium text-sm transition">
+                            <span class="flex items-center gap-3">
+                                <i data-lucide="flame" class="w-4 h-4 text-orange-500"></i>
+                                <span>العروض والتخفيضات</span>
+                            </span>
+                            <span class="cta-orange text-[10px] font-extrabold px-2 py-0.5 rounded-full">خصم</span>
+                        </a>
+                    </div>
+
+                    <div id="sidebar-categories-list" class="space-y-1 pt-3 border-t border-zinc-800">
+                        <!-- يتم توليد التصنيفات ديناميكياً -->
+                    </div>
+
+                    <div class="space-y-1 pt-3 border-t border-zinc-800">
+                        <p class="px-3 text-[11px] font-bold text-zinc-400 uppercase tracking-wider mb-2">حسابك وطلباتك</p>
+                        <button onclick="closeGlobalSidebar(); document.getElementById('cart-drawer-overlay').classList.remove('hidden');" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-zinc-800 text-zinc-200 text-sm transition">
+                            <span class="flex items-center gap-3">
+                                <i data-lucide="shopping-cart" class="w-4 h-4 text-orange-400"></i>
+                                <span>سلة التسوق</span>
+                            </span>
+                            <span id="sidebar-cart-count" class="bg-zinc-800 text-orange-400 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                        </button>
+                        <button id="sidebar-wheel-btn" onclick="closeGlobalSidebar(); openSpinWheelModal();" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-zinc-800 text-orange-400 font-bold text-sm transition">
+                            <span class="flex items-center gap-3">
+                                <i data-lucide="gift" class="w-4 h-4 text-orange-500"></i>
+                                <span>عجلة الحظ والهدايا 🎁</span>
+                            </span>
+                            <span class="bg-orange-500/20 text-orange-400 text-[10px] px-2 py-0.5 rounded-full">جرب حظك</span>
+                        </button>
+                        <button onclick="closeGlobalSidebar(); openPolicyModal();" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-zinc-800 text-zinc-200 text-sm transition text-right">
+                            <i data-lucide="file-text" class="w-4 h-4 text-orange-400"></i>
+                            <span>سياسة الاستبدال والتوصيل</span>
+                        </button>
+                    </div>
+
+                    <div class="space-y-2 pt-3 border-t border-zinc-800">
+                        <p class="px-3 text-[11px] font-bold text-zinc-400 uppercase tracking-wider">إدارة المتجر</p>
+                        <button onclick="closeGlobalSidebar(); openAdminPortal();" class="btn-shine cta-orange w-full py-3 px-4 rounded-xl font-heading font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            <span id="sidebar-admin-btn-text">دخول الإدارة ولوحة التحكم</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 border-t border-zinc-800 bg-zinc-950 text-center">
+                <p class="text-[11px] text-zinc-400 flex items-center justify-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span>الحفظ التلقائي للبيانات مفعل</span>
+                </p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- 2. الواجهة الرئيسية (Hero Section) -->
+    <section id="hero-section" class="relative overflow-hidden bg-primary-900 text-white border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-right fade-in">
+                    <span id="hero-badge-text" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-400 font-bold text-xs sm:text-sm">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        تشكيلة 2026 الحصرية وصلت الآن
+                    </span>
+                    
+                    <h1 id="hero-main-title" class="font-heading font-extrabold text-3xl sm:text-5xl text-white leading-tight">
+                        أناقة عصرية لكل أفراد العائلة <span class="text-accent-highlight">بجودة استثنائية</span>
+                    </h1>
+                    
+                    <p id="hero-main-desc" class="text-zinc-300 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        اكتشف أرقى تشكيلة من ملابس الأطفال والأزياء النسائية المختارة بعناية. اطلب الآن وادفع نقداً عند استلام طردك أمام باب منزلك.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#products-section" class="btn-shine cta-orange px-7 py-3.5 rounded-2xl font-heading font-extrabold shadow-lg shadow-orange-500/25 transition flex items-center gap-2">
+                            <span>اشتري الآن</span>
+                            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                  
